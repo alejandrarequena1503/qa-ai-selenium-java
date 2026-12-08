@@ -1,22 +1,62 @@
 # qa-ai-selenium-java
 
-Mini proyecto de QA para practicar el diseño de pruebas funcionales y la automatización asistida por IA. La aplicación bajo prueba es [SauceDemo](https://www.saucedemo.com/).
+Mini proyecto para aplicar prácticas de QA funcional, automatización y gestión de defectos con asistencia de inteligencia artificial. La aplicación bajo prueba es [SauceDemo](https://www.saucedemo.com/).
 
-## Alcance
+## Alcance funcional
 
-El proyecto contempla una historia de usuario y el diseño de casos funcionales de inicio de sesión. Se automatizará un único escenario en Google Chrome: iniciar sesión con credenciales públicas de prueba válidas y verificar que se muestra el inventario.
+El proyecto cubre el inicio de sesión en Google Chrome. La historia [QASD-1](https://alejandra1503.atlassian.net/browse/QASD-1) reúne cuatro criterios de aceptación y siete casos. El único caso automatizado es **CP-01** ([QASD-2](https://alejandra1503.atlassian.net/browse/QASD-2), **CA-01**). Verifica que una cuenta habilitada con credenciales públicas válidas accede a la URL del inventario y que se muestran **Products** y **Sauce Labs Backpack**. Los otros seis escenarios se ejecutaron manualmente.
 
-## Estado del proyecto
+## Tecnologías y requisitos
 
-Configuración inicial de Maven para Java 17, Selenium WebDriver y JUnit 5. La historia de usuario, los casos funcionales, los Page Objects y la prueba automatizada quedan pendientes.
+La automatización usa **Java 17**, **Selenium WebDriver**, **JUnit 5** y **Maven**, con **Surefire** para ejecutar la prueba y generar reportes. El proyecto utiliza Google Chrome, IntelliJ IDEA, Git y GitHub, y gestiona la trazabilidad en Jira mediante el MCP de Atlassian.
 
-## Requisitos
+Para ejecutar la prueba se requiere JDK 17, Maven 3.9.x configurado para usar ese JDK, Google Chrome instalado y acceso a SauceDemo. La resolución inicial de dependencias y del controlador puede requerir acceso de red. IntelliJ IDEA es opcional para ejecutar desde la terminal.
 
-- JDK 17.
-- Apache Maven 3.9.x, ejecutado con JDK 17.
-- Google Chrome para la ejecución de la futura prueba.
-- IntelliJ IDEA como entorno de desarrollo.
+## Estructura del proyecto
 
-## Uso de IA
+```text
+.
+├── pom.xml
+├── docs/
+│   ├── inicio-de-sesion.md
+│   ├── exploracion-funcional.md
+│   ├── casos-de-prueba.md
+│   └── resultados-ejecucion.md
+└── src/test/java/com/qaaiselenium/
+    ├── pages/
+    │   ├── LoginPage.java
+    │   └── InventoryPage.java
+    └── tests/
+        └── LoginTest.java
+```
 
-La IA se utiliza como apoyo al diseño, la revisión y la documentación. El proyecto utiliza información pública y datos de prueba. Los resultados y defectos se documentarán a partir de evidencia observada y se someterán a revisión humana. Las pautas de trabajo están en [AGENTS.md](AGENTS.md).
+El patrón **Page Object Model (POM)** mantiene los localizadores y las acciones de cada página en su propia clase. `LoginPage` gestiona el formulario y el envío de credenciales. `InventoryPage` consulta la URL, el encabezado y los productos. `LoginTest` inicia y cierra Chrome, ejecuta el flujo y concentra las aserciones de JUnit. Los Page Objects usan esperas explícitas con `WebDriverWait`.
+
+## Ejecución y evidencias
+
+Desde la raíz del repositorio, ejecutar:
+
+```sh
+mvn test
+```
+
+Surefire ejecuta una prueba. Selenium usa `TakesScreenshot` antes de cerrar Chrome y guarda las capturas en `target/screenshots/`. Los nombres siguen el formato `CP-01_QASD-2_<PASSED|FAILED>_<fecha-hora>.png`. Tras las aserciones exitosas se captura el inventario. Ante un fallo se intenta capturar el estado del navegador si hay una sesión activa. Un error al capturar se registra y se conserva el resultado original de la prueba.
+
+La captura automática **PASSED** se verificó. La ruta **FAILED** está implementada y queda pendiente de validación mediante una ejecución fallida. Los reportes de texto y XML de Surefire se generan en `target/surefire-reports/`. Ambos directorios contienen artefactos locales de ejecución y quedan fuera del repositorio.
+
+## Jira y participación de la IA
+
+La analista QA realizó la exploración manual en Chrome, aportó las capturas y revisó y aprobó las propuestas y los resultados. Codex asistió en la redacción de la historia y los criterios, el diseño de casos, la implementación y ejecución de CP-01, la revisión de evidencias, la gestión del defecto y la documentación final.
+
+Con las aprobaciones de la analista, Codex utilizó el MCP de Atlassian para consultar y registrar la historia y sus subtareas, comentar los resultados, adjuntar evidencias, actualizar estados y vincular el defecto con el caso y la historia. Las pautas del trabajo por etapas están en [AGENTS.md](AGENTS.md).
+
+## Resultados finales
+
+Se documentaron **1 historia**, **4 criterios** y **7 casos diseñados y ejecutados**. De los siete casos, **6 fueron manuales** y **1 automatizado**. Hubo **6 PASSED (85,71 %)** y **1 FAILED (14,29 %)**. En Jira se registraron **10 adjuntos** y **1 defecto**, [QASD-9](https://alejandra1503.atlassian.net/browse/QASD-9), por el incumplimiento de **CA-03** en CP-06. El hallazgo se evalúa contra el requisito del mini proyecto. Los requisitos originales de SauceDemo quedan fuera del alcance de esa evaluación.
+
+## Documentación
+
+- [Historia de usuario y criterios de aceptación](docs/inicio-de-sesion.md)
+- [Exploración funcional manual](docs/exploracion-funcional.md)
+- [Casos de prueba funcionales](docs/casos-de-prueba.md)
+- [Resultados de ejecución y evidencias](docs/resultados-ejecucion.md)

@@ -19,7 +19,7 @@ La persona responsable del proyecto realizó la exploración manualmente en Goog
 
 - **Observado.** Al enviar ambos campos vacíos, el mensaje identifica únicamente **Username**.
 - **Esperado según CA-03.** El mensaje debe informar que **Username** y **Password** son obligatorios. El texto sugerido es `Epic sadface: Username and password are required`. Este requisito fue definido para el mini proyecto.
-- **Severidad propuesta.** Baja.
-- **Prioridad propuesta.** Baja.
+- **Severidad.** Baja, documentada en la descripción del defecto.
+- **Prioridad.** Baja.
 
-Este es el único defecto previsto para documentación formal y gestión posterior en Jira.
+El hallazgo se registró en Jira como [QASD-9](https://alejandra1503.atlassian.net/browse/QASD-9) y se vinculó con el caso CP-06 ([QASD-7](https://alejandra1503.atlassian.net/browse/QASD-7)) y la historia de usuario [QASD-1](https://alejandra1503.atlassian.net/browse/QASD-1). El defecto corresponde al incumplimiento de CA-03 tal como se definió para el mini proyecto.
