@@ -1,0 +1,10 @@
+# Archivos generados por Maven
+target/
+
+# Archivos locales de IntelliJ IDEA
+.idea/
+*.iml
+
+# Archivos locales de variables de entorno
+.env
+.env.*
