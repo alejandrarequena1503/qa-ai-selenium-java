@@ -4,7 +4,7 @@ Mini proyecto para aplicar prácticas de QA funcional, automatización y gestió
 
 ## Alcance funcional
 
-El proyecto cubre el inicio de sesión en Google Chrome. La historia [QASD-1](https://alejandra1503.atlassian.net/browse/QASD-1) reúne cuatro criterios de aceptación y siete casos. El único caso automatizado es **CP-01** ([QASD-2](https://alejandra1503.atlassian.net/browse/QASD-2), **CA-01**). Verifica que una cuenta habilitada con credenciales públicas válidas accede a la URL del inventario y que se muestran **Products** y **Sauce Labs Backpack**. Los otros seis escenarios se ejecutaron manualmente.
+El proyecto cubre el inicio de sesión en Google Chrome. La historia [QASD-1](docs/jira/QASD-1.md) reúne cuatro criterios de aceptación y siete casos. El único caso automatizado es **CP-01** ([QASD-2](docs/jira/QASD-2.md), **CA-01**). Verifica que una cuenta habilitada con credenciales públicas válidas accede a la URL del inventario y que se muestran **Products** y **Sauce Labs Backpack**. Los otros seis escenarios se ejecutaron manualmente.
 
 ## Tecnologías y requisitos
 
@@ -21,7 +21,10 @@ Para ejecutar la prueba se requiere JDK 17, Maven 3.9.x configurado para usar es
 │   ├── inicio-de-sesion.md
 │   ├── exploracion-funcional.md
 │   ├── casos-de-prueba.md
-│   └── resultados-ejecucion.md
+│   ├── resultados-ejecucion.md
+│   ├── jira/
+│   ├── evidencias/
+│   └── reportes/surefire/
 └── src/test/java/com/qaaiselenium/
     ├── pages/
     │   ├── LoginPage.java
@@ -52,7 +55,7 @@ Con las aprobaciones de la analista, Codex utilizó el MCP de Atlassian para con
 
 ## Resultados finales
 
-Se documentaron **1 historia**, **4 criterios** y **7 casos diseñados y ejecutados**. De los siete casos, **6 fueron manuales** y **1 automatizado**. Hubo **6 PASSED (85,71 %)** y **1 FAILED (14,29 %)**. En Jira se registraron **10 adjuntos** y **1 defecto**, [QASD-9](https://alejandra1503.atlassian.net/browse/QASD-9), por el incumplimiento de **CA-03** en CP-06. El hallazgo se evalúa contra el requisito del mini proyecto. Los requisitos originales de SauceDemo quedan fuera del alcance de esa evaluación.
+Se documentaron **1 historia**, **4 criterios** y **7 casos diseñados y ejecutados**. De los siete casos, **6 fueron manuales** y **1 automatizado**. Hubo **6 PASSED (85,71 %)** y **1 FAILED (14,29 %)**. En Jira se registraron **10 adjuntos** y **1 defecto**, [QASD-9](docs/jira/QASD-9.md), por el incumplimiento de **CA-03** en CP-06. El hallazgo se evalúa contra el requisito del mini proyecto. Los requisitos originales de SauceDemo quedan fuera del alcance de esa evaluación.
 
 ## Documentación
 
@@ -60,3 +63,7 @@ Se documentaron **1 historia**, **4 criterios** y **7 casos diseñados y ejecuta
 - [Exploración funcional manual](docs/exploracion-funcional.md)
 - [Casos de prueba funcionales](docs/casos-de-prueba.md)
 - [Resultados de ejecución y evidencias](docs/resultados-ejecucion.md)
+- [Respaldo de Jira con historia, casos, comentarios y defecto](docs/jira/README.md)
+- [Capturas por caso de prueba](docs/evidencias/README.md)
+- Surefire · [Reporte de texto](docs/reportes/surefire/com.qaaiselenium.tests.LoginTest.txt) y [reporte XML depurado](docs/reportes/surefire/TEST-com.qaaiselenium.tests.LoginTest.xml). El XML conserva el caso, los contadores y los tiempos de la ejecución. Las propiedades del equipo y los logs se reservaron en el reporte local.
+- Código fuente · [LoginPage](src/test/java/com/qaaiselenium/pages/LoginPage.java), [InventoryPage](src/test/java/com/qaaiselenium/pages/InventoryPage.java) y [LoginTest](src/test/java/com/qaaiselenium/tests/LoginTest.java).
